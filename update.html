@@ -1,0 +1,139 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Online Voting System</title>
+<link rel="stylesheet" href="update.css">
+<script src="update.js" defer></script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav class="navbar">
+<h2 class="logo">OnlineVote</h2>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="aboutus.html">About Us</a></li>
+<li><a href="#vote">vote</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="home">
+<div class="home-content">
+<h1>Welcome to Online Voting System</h1>
+<p>Your Vote, Your Voice, Your Future.</p>
+<a href="#vote" class="hero-btn">Vote Now</a>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+<h1 id="geni">Candidate Gallery</h1>
+<p class="section-intro">Meet our candidates and learn about their promises.</p>
+
+<div class="candidate-container">
+
+<div class="candidate-card">
+<img src="abebe.jpg" alt="Abebe">
+<h2>Abebe</h2>
+<p>Candidate ID: 1001</p>
+<p>Promise: I will work for better education.</p>
+<div class="more-info" id="abebe-info" hidden>
+<p>I will listen to students and improve student services.</p>
+</div>
+<button onclick="showMore('abebe-info', this)">See More</button>
+</div>
+
+<div class="candidate-card">
+<img src="kebede.jpg" alt="Kebede">
+<h2>Kebede</h2>
+<p>Candidate ID: 1002</p>
+<p>Promise: I will improve student activities.</p>
+<div class="more-info" id="kebede-info" hidden>
+<p>I will encourage student participation and teamwork.</p>
+</div>
+<button onclick="showMore('kebede-info', this)">See More</button>
+</div>
+
+<div class="candidate-card">
+<img src="almaz.jpg" alt="Almaz">
+<h2>Almaz</h2>
+<p>Candidate ID: 1003</p>
+<p>Promise: I will support student development.</p>
+<div class="more-info" id="almaz-info" hidden>
+<p>I will work to improve communication between students and leaders.</p>
+</div>
+<button onclick="showMore('almaz-info', this)">See More</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- VOTING -->
+<section id="vote" class="section">
+<div class="voting-container">
+
+<!-- CAST VOTE -->
+<div class="voting-box">
+<h2>Cast Your Vote</h2>
+<p>Select your preferred candidate.</p>
+
+<h3>Voter Information</h3>
+
+<label for="voter-id">Enter Voter ID</label>
+<input type="text" id="voter-id" placeholder="Enter your voter ID">
+
+<label for="candidate">Select Candidate</label>
+<select id="candidate">
+<option value="">Choose a candidate</option>
+<option value="abebe">Abebe (ID: 1001)</option>
+<option value="kebede">Kebede (ID: 1002)</option>
+<option value="almaz">Almaz (ID: 1003)</option>
+</select>
+
+<button onclick="castVote()">Submit Vote</button>
+<p id="message"></p>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="results-box" id="admin-login">
+<h2>Admin Login</h2>
+
+<label for="admin-id">Admin ID</label>
+<input type="text" id="admin-id" placeholder="Enter Admin ID">
+
+<label for="admin-password">Password</label>
+<input type="password" id="admin-password" placeholder="Enter Password">
+
+<button onclick="adminLogin()">Login</button>
+<p id="admin-message"></p>
+</div>
+
+<!-- ADMIN RESULTS -->
+<div class="results-box" id="admin-results" hidden>
+<h2>Voting Results</h2>
+<div id="results"></div>
+<div class="total" id="total">Total Votes: 0</div>
+
+<button onclick="startNewElection()">Start New Election</button>
+<button onclick="adminLogout()">Logout</button>
+</div>
+
+</div>
+</section>
+ 
+
+<!-- FOOTER -->
+<footer>
+<p>&copy; 2026 Student Online Voting System. Designed for Educational Purposes.</p>
+</footer>
+
+</body>
+</html>
